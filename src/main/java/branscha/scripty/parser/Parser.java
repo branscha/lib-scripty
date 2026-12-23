@@ -405,5 +405,6 @@ public class Parser {
 
     public void reset() {
         pushback = null;
+        previous = null;
     }
 }

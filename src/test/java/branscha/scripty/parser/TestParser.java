@@ -219,6 +219,30 @@ public class TestParser {
     }
 
     @Test
+    public void parserReuse() {
+        // The parser instance is reused by the REPL engine, so parsing a new
+        // expression must behave exactly like on a fresh parser. State of a
+        // previous expression should not influence the next one.
+        Object lResult = parser.parseExpression("(abc 123)");
+        Assert.assertTrue(lResult instanceof List);
+
+        // A failed parse leaves the parser in an intermediate state.
+        lResult = parser.parseExpression("(abc 123");
+        Assert.assertTrue(lResult instanceof Token);
+
+        // A leading pair char is a syntax error on a fresh parser,
+        // and the same should be true for a reused parser.
+        final Parser lFresh = new Parser();
+        final Object lFreshResult = lFresh.parseExpression("=abc");
+        Assert.assertTrue(lFreshResult instanceof Token);
+        Assert.assertTrue(((Token) lFreshResult).isError());
+
+        final Object lReusedResult = parser.parseExpression("=abc");
+        Assert.assertTrue(lReusedResult instanceof Token);
+        Assert.assertTrue(((Token) lReusedResult).isError());
+    }
+
+    @Test
     public void parseFile() {
         InputStream lIn = TestParser.class.getResourceAsStream("/branscha/repl/cmds.lsp");
         StreamBuffer lBuf = new StreamBuffer(lIn);
