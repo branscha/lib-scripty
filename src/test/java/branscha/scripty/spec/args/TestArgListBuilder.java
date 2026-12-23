@@ -193,7 +193,7 @@ public class TestArgListBuilder {
         scripty.addLibraryClasses(StandardTypes.class);
         Object lResult = scripty.process("do-integer 123456");
         assertTrue(lResult instanceof Integer);
-        assertEquals(new Integer("123456"), lResult);
+        assertEquals(Integer.valueOf("123456"), lResult);
     }
 
     @Test(expected = ProcessorException.class)
@@ -210,7 +210,7 @@ public class TestArgListBuilder {
         scripty.addLibraryClasses(StandardTypes.class);
         Object lResult = scripty.process("do-integer-range 11");
         assertTrue(lResult instanceof Integer);
-        assertEquals(new Integer("11"), lResult);
+        assertEquals(Integer.valueOf("11"), lResult);
     }
 
     @Test(expected = ProcessorException.class)
@@ -278,7 +278,7 @@ public class TestArgListBuilder {
         scripty.addLibraryClasses(StandardTypes.class);
         Object lResult = scripty.process("do-byte -128");
         assertTrue(lResult instanceof Byte);
-        assertEquals(new Byte("-128"), lResult);
+        assertEquals(Byte.valueOf("-128"), lResult);
     }
 
     @Test
@@ -287,7 +287,7 @@ public class TestArgListBuilder {
         scripty.addLibraryClasses(StandardTypes.class);
         Object lResult = scripty.process("do-byte 127");
         assertTrue(lResult instanceof Byte);
-        assertEquals(new Byte("127"), lResult);
+        assertEquals(Byte.valueOf("127"), lResult);
     }
 
     @Test(expected = ProcessorException.class)
@@ -304,7 +304,7 @@ public class TestArgListBuilder {
         scripty.addLibraryClasses(StandardTypes.class);
         Object lResult = scripty.process("do-double 1234.567");
         assertTrue(lResult instanceof Double);
-        assertEquals(new Double("1234.567"), lResult);
+        assertEquals(Double.valueOf("1234.567"), lResult);
     }
 
     @Test(expected = ProcessorException.class)
@@ -321,7 +321,7 @@ public class TestArgListBuilder {
         scripty.addLibraryClasses(StandardTypes.class);
         Object lResult = scripty.process("do-float 1234.567");
         assertTrue(lResult instanceof Float);
-        assertEquals(new Float("1234.567"), lResult);
+        assertEquals(Float.valueOf("1234.567"), lResult);
     }
 
     @Test(expected = ProcessorException.class)
@@ -338,7 +338,7 @@ public class TestArgListBuilder {
         scripty.addLibraryClasses(StandardTypes.class);
         Object lResult = scripty.process("do-long 1234567");
         assertTrue(lResult instanceof Long);
-        assertEquals(new Long("1234567"), lResult);
+        assertEquals(Long.valueOf("1234567"), lResult);
     }
 
     @Test(expected = ProcessorException.class)
@@ -355,7 +355,7 @@ public class TestArgListBuilder {
         scripty.addLibraryClasses(StandardTypes.class);
         Object lResult = scripty.process("do-short 1234");
         assertTrue(lResult instanceof Short);
-        assertEquals(new Short("1234"), lResult);
+        assertEquals(Short.valueOf("1234"), lResult);
     }
 
     @Test(expected = ProcessorException.class)

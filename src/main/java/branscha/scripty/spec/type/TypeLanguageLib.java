@@ -5,6 +5,7 @@ import branscha.scripty.parser.CommandException;
 import branscha.scripty.parser.Context;
 import branscha.scripty.spec.args.*;
 
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -349,7 +350,7 @@ public class TypeLanguageLib {
             try {
                 Class clazz = Class.forName(className);
                 if (TypeSpec.class.isAssignableFrom(clazz)) {
-                    return (TypeSpec) clazz.newInstance();
+                    return (TypeSpec) clazz.getDeclaredConstructor().newInstance();
                 }
                 else {
                     throw new CommandException(String.format(ERR020, className));
@@ -359,7 +360,7 @@ public class TypeLanguageLib {
                 String lMsg = String.format(ERR040, className);
                 throw new CommandException(lMsg);
             }
-            catch (InstantiationException | IllegalAccessException e) {
+            catch (NoSuchMethodException | InstantiationException | IllegalAccessException | InvocationTargetException e) {
                 String lMsg = String.format(ERR030, className);
                 throw new CommandException(lMsg);
             }
