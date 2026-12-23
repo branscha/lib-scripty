@@ -300,7 +300,7 @@ public class Parser {
                         return new Token(Token.TokenType.error, String.format("Syntax error in the list starting at line: %d, col: %d.%n Received unexpected token with contents \"%s\".", lLine, lCol, lErrorToken.getValue()), lLine, lCol);
                 }
                 else {
-                    return new Token(Token.TokenType.error, String.format("Internal error, evaluation resulted in an unexpected value: %d, col: %d.", lLine, lCol), lLine, lCol);
+                    return new Token(Token.TokenType.error, String.format("Internal error, unexpected value encountered while parsing the list starting at line: %d, col: %d.", lLine, lCol), lLine, lCol);
                 }
 
                 // Process the next token ...
@@ -314,14 +314,14 @@ public class Parser {
             else return lResultList;
         }
         else {
-            return new Token(Token.TokenType.error, "Syntax error, expected '(' but encoutered: " + lToken.getValue(), lToken.getLine(), lToken.getCol());
+            return new Token(Token.TokenType.error, "Syntax error, expected '(' but encountered: " + lToken.getValue(), lToken.getLine(), lToken.getCol());
         }
     }
 
     /**
      * Minimal parser, it can parse lists and strings (delimited and undelimited).
      * No numbers, floats, ...
-     * Some notworthy functionality:
+     * Some noteworthy functionality:
      * - The parser understands quotes '. It will replace backticked expressions '<expr> with (quote <expr>).
      * This is just syntactic sugar for convenience.
      *
