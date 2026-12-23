@@ -7,7 +7,6 @@ import branscha.scripty.parser.Context;
 import branscha.scripty.repl.ReplEngine;
 import org.junit.Before;
 import org.junit.Test;
-import org.omg.CORBA.Any;
 
 import static org.junit.Assert.*;
 

@@ -32,9 +32,9 @@ import branscha.scripty.spec.type.TypeSpecException;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.MathContext;
+import java.math.RoundingMode;
 
 import static branscha.scripty.spec.type.BigDecimalType.BIGDECIMAL_TYPE;
-import static java.math.BigDecimal.ROUND_HALF_UP;
 
 @SuppressWarnings("ALL")
 @ScriptyNamedArgLists(
@@ -152,7 +152,7 @@ public class MathLibrary {
                     "Format mumber as financial amount with two decimal places.")
     @ScriptyRefArgList(ref = "1number")
     public BigDecimal fin(@ScriptyParam("arg") BigDecimal aArg) {
-        return aArg.setScale(2, ROUND_HALF_UP);
+        return aArg.setScale(2, RoundingMode.HALF_UP);
     }
 
     @ScriptyCommand(name = "float->int", description =

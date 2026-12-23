@@ -92,7 +92,7 @@ public class ExtensionRepositoryBuilder implements ExtensionManager {
             Object libInstance = null;
             if (lLibraryType != ScriptyLibraryType.STATIC) {
                 try {
-                    libInstance = lClass.newInstance();
+                    libInstance = lClass.getDeclaredConstructor().newInstance();
                 }
                 catch (Exception e) {
                     // Nope we could not instantiate the library, so we 
